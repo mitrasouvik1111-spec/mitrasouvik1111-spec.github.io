@@ -4,261 +4,336 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Souvik Mitra · Data & Pricing Analyst</title>
-<meta name="description" content="Souvik Mitra, Data & Pricing Analyst in London. Pricing, forecasting, insurance analytics and SQL projects with real data.">
+<meta name="description" content="Souvik Mitra, Data & Pricing Analyst in London. Play with live pricing, insurance, forecasting and experimentation models built on real data.">
 <meta property="og:title" content="Souvik Mitra · Data & Pricing Analyst">
-<meta property="og:description" content="Pricing, forecasting and insurance analytics projects built on real public data.">
+<meta property="og:description" content="Interactive portfolio: try my pricing, insurance risk, forecasting and A/B testing models live.">
 <meta property="og:image" content="https://mitrasouvik1111-spec.github.io/assets/img/retail-forecasting.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231d4e89'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='white'>SM</text></svg>">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2322d3ee'/><stop offset='1' stop-color='%23a78bfa'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='800' font-size='26' fill='%23070b14'>SM</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<div class="progress" id="progress"></div>
 
-<header class="nav">
+<header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a href="#top" class="brand"><span class="mono">SM</span> Souvik Mitra</a>
-    <nav>
+    <a href="#top" class="brand"><span class="logo">SM</span><span>Souvik Mitra</span></a>
+    <nav id="menu">
+      <a href="#playground">Playground</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
-      <a href="#contact" class="btn btn-small">Contact</a>
+      <a href="#contact" class="nav-cta">Let's talk</a>
     </nav>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>
 
 <main id="top">
 
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Data &amp; Pricing Analyst · London</p>
-      <h1>I turn messy commercial data into <span class="hl">pricing decisions</span>.</h1>
-      <p class="lead">Pricing, forecasting and insurance analytics with SQL, Python and Power BI. I've priced
-        brokerage commissions for 5,000+ clients, built MI for national leadership, and I publish every project
-        with the real data, the code and an honest back-test.</p>
-      <div class="cta">
-        <a class="btn" href="#projects">See the projects</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/mitrasouvik1111" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://github.com/mitrasouvik1111-spec" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <p class="open"><span class="dot"></span>Open to Pricing Analyst, Data Analyst and Junior Data Scientist roles in the UK</p>
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <p class="kicker mono"><span class="pulse"></span>Open to work · London, UK</p>
+    <h1>I build models that<br><span class="typed" id="typed">set prices</span><span class="caret">|</span></h1>
+    <p class="lead">Data &amp; Pricing Analyst with an MSc in Financial Data Science (Distinction). I turn messy commercial
+      data into decisions on price, risk and demand, and every project here runs on real public data.
+      <b>Don't just read about them: play with them below.</b></p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#playground">Try the models ↓</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/mitrasouvik1111" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/mitrasouvik1111-spec" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <div class="stats">
-      <div class="stat"><b>13</b><span>public projects, all on real data</span></div>
-      <div class="stat"><b>MSc</b><span>Financial Data Science, Distinction (Surrey)</span></div>
-      <div class="stat"><b>5,000+</b><span>clients covered by commission pricing I analysed</span></div>
-      <div class="stat"><b>9</b><span>Power BI dashboards across 18 projects</span></div>
+    <div class="counters">
+      <div><b data-count="13">0</b><span>public projects</span></div>
+      <div><b data-count="2.3" data-dec="1" data-suffix="M">0</b><span>house sales analysed in SQL</span></div>
+      <div><b data-count="678" data-suffix="k">0</b><span>insurance policies modelled</span></div>
+      <div><b data-count="5000" data-suffix="+">0</b><span>clients in commission pricing</span></div>
     </div>
   </div>
+  <a href="#playground" class="scroll-hint" aria-label="Scroll down"><span></span></a>
 </section>
 
-<section class="pillars">
-  <div class="wrap pillar-grid">
-    <div class="pillar">
-      <h3>Pricing</h3>
-      <p>Price elasticity, rating factors, GLMs, margin and scenario modelling. I care about what a price change
-        does to volume and profit, not just revenue.</p>
-    </div>
-    <div class="pillar">
-      <h3>Forecasting</h3>
-      <p>Time-series ensembles, rolling back-tests against honest benchmarks, and prediction intervals built
-        from real forecast errors.</p>
-    </div>
-    <div class="pillar">
-      <h3>Analytics &amp; BI</h3>
-      <p>Advanced SQL, experiment analysis and Power BI reporting that a non-technical stakeholder can act on.</p>
-    </div>
+<div class="marquee" aria-hidden="true">
+  <div class="track mono">
+    <span>SQL</span><span>Python</span><span>Power BI</span><span>DAX</span><span>GLMs</span><span>LightGBM</span><span>Price elasticity</span><span>Time-series forecasting</span><span>A/B testing</span><span>Loss reserving</span><span>DuckDB</span><span>BigQuery</span><span>Excel &amp; VBA</span><span>Tableau</span>
+    <span>SQL</span><span>Python</span><span>Power BI</span><span>DAX</span><span>GLMs</span><span>LightGBM</span><span>Price elasticity</span><span>Time-series forecasting</span><span>A/B testing</span><span>Loss reserving</span><span>DuckDB</span><span>BigQuery</span><span>Excel &amp; VBA</span><span>Tableau</span>
   </div>
-</section>
+</div>
 
-<section id="projects" class="section">
+<section id="playground" class="section">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Featured projects</h2>
-      <div class="filters" role="tablist" aria-label="Filter projects">
-        <button class="chip active" data-filter="all">All</button>
-        <button class="chip" data-filter="pricing">Pricing &amp; insurance</button>
-        <button class="chip" data-filter="forecasting">Forecasting</button>
-        <button class="chip" data-filter="analytics">Analytics &amp; SQL</button>
+    <div class="head reveal">
+      <p class="eyebrow mono">01 · Model playground</p>
+      <h2>Six of my models, running live in your browser</h2>
+      <p class="sub">Each demo uses the real outputs of a project on my GitHub. Move the sliders and watch the numbers change.</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" id="tabs">
+      <button class="tab active" data-tab="price" role="tab"><i>£</i>Price optimiser</button>
+      <button class="tab" data-tab="risk" role="tab"><i>⛨</i>Car insurance risk</button>
+      <button class="tab" data-tab="forecast" role="tab"><i>↗</i>Retail forecast</button>
+      <button class="tab" data-tab="churn" role="tab"><i>↺</i>Retention campaign</button>
+      <button class="tab" data-tab="ab" role="tab"><i>A|B</i>A/B test lab</button>
+      <button class="tab" data-tab="stamp" role="tab"><i>⌂</i>Stamp duty rush</button>
+    </div>
+
+    <div class="panel active" id="panel-price">
+      <div class="panel-grid">
+        <div class="controls">
+          <h3>What happens if I change the price?</h3>
+          <p class="note">Elasticities estimated from a year of real UK online-retail transactions, after controlling for
+            seasonality and product mix.</p>
+          <label>Product
+            <select id="pProduct"></select>
+          </label>
+          <label>Price change <output id="pChangeOut">0%</output>
+            <input type="range" id="pChange" min="-20" max="20" step="1" value="0">
+          </label>
+          <label>Unit cost as % of current price <output id="pCostOut">55%</output>
+            <input type="range" id="pCost" min="30" max="80" step="1" value="55">
+          </label>
+          <div class="toggle-row">
+            <span>Elasticity used:</span>
+            <div class="seg" id="pMode">
+              <button class="on" data-mode="controlled">Controlled</button>
+              <button data-mode="naive">Naive (−0.8)</button>
+            </div>
+          </div>
+          <p class="hint" id="pHint"></p>
+        </div>
+        <div class="viz">
+          <div class="kpis">
+            <div class="kpi"><span>Elasticity</span><b id="pE">–</b></div>
+            <div class="kpi"><span>Units sold</span><b id="pUnits">–</b></div>
+            <div class="kpi"><span>Revenue</span><b id="pRev">–</b></div>
+            <div class="kpi"><span>Profit</span><b id="pProfit">–</b></div>
+          </div>
+          <div class="chart-box"><canvas id="pChart"></canvas></div>
+          <p class="caption">Profit change across price moves. The dot is your choice; the star is the most profitable move within ±20%.</p>
+        </div>
       </div>
+      <a class="panel-link" href="https://github.com/mitrasouvik1111-spec/retail-price-elasticity" target="_blank" rel="noopener">See the full project →</a>
     </div>
 
-    <div class="grid">
-      <article class="card" data-tags="pricing">
-        <a href="https://github.com/mitrasouvik1111-spec/insurance-pricing-glm" target="_blank" rel="noopener" class="thumb"><img src="assets/img/insurance-pricing.png" alt="Double lift chart comparing GLM and GBM" loading="lazy"></a>
-        <div class="card-body">
-          <h3>Motor Insurance Pricing: GLM vs GBM</h3>
-          <p>Frequency and severity GLMs on 678k policies, with a rating-factor table. A LightGBM challenger ranks
-            risk 10% better and shows exactly where the tariff misprices.</p>
-          <p class="result">Gini 0.325 vs 0.296 · bonus-malus worst vs best: 7.9× claim frequency</p>
-          <div class="tags"><span>Python</span><span>statsmodels</span><span>LightGBM</span></div>
-          <a class="more" href="https://github.com/mitrasouvik1111-spec/insurance-pricing-glm" target="_blank" rel="noopener">View code →</a>
+    <div class="panel" id="panel-risk">
+      <div class="panel-grid">
+        <div class="controls">
+          <h3>Build a driver, see their risk</h3>
+          <p class="note">Claim-frequency relativities from my Poisson GLM, fitted on 678,000 real motor policies (French MTPL data).
+            The base driver scores 1.00×.</p>
+          <div id="riskControls" class="risk-controls"></div>
+          <button class="btn btn-small btn-ghost" id="riskReset">Reset to base driver</button>
         </div>
-      </article>
-
-      <article class="card" data-tags="pricing">
-        <a href="https://github.com/mitrasouvik1111-spec/retail-price-elasticity" target="_blank" rel="noopener" class="thumb"><img src="assets/img/price-elasticity.png" alt="Fitted demand curves for two products" loading="lazy"></a>
-        <div class="card-body">
-          <h3>Retail Price Elasticity &amp; Optimal Pricing</h3>
-          <p>A year of UK retail transactions. Controlling for seasonality and product mix triples the measured
-            price sensitivity, and changes which way prices should move.</p>
-          <p class="result">Naive elasticity −0.8 → controlled −2.4 · capped ±10% price moves · Excel scenario tool</p>
-          <div class="tags"><span>Python</span><span>Econometrics</span><span>Excel</span></div>
-          <a class="more" href="https://github.com/mitrasouvik1111-spec/retail-price-elasticity" target="_blank" rel="noopener">View code →</a>
+        <div class="viz">
+          <div class="gauge">
+            <div class="gauge-num"><b id="riskMult">1.00×</b><span>expected claim frequency vs the base driver</span></div>
+            <div class="gauge-bar"><div id="riskFill"></div></div>
+            <div class="gauge-scale mono"><span>0.25×</span><span>1×</span><span>4×</span><span>16×</span></div>
+          </div>
+          <div class="chart-box"><canvas id="riskChart"></canvas></div>
+          <p class="caption">How each factor pushes risk up or down (log scale). Bonus-malus, the claims-history score, dominates.</p>
         </div>
-      </article>
-
-      <article class="card" data-tags="pricing">
-        <a href="https://github.com/mitrasouvik1111-spec/claims-reserving-backtest" target="_blank" rel="noopener" class="thumb"><img src="assets/img/claims-reserving.png" alt="Reserve errors by method across 82 insurers" loading="lazy"></a>
-        <div class="card-body">
-          <h3>Claims Reserving Back-Test</h3>
-          <p>Chain ladder, Bornhuetter-Ferguson, Cape Cod and Mack, written from scratch and checked against what
-            82 US motor insurers actually paid. Every method missed, each for a different reason.</p>
-          <p class="result">Paid CL +9.7% · incurred CL −13.2% · Mack 95% interval covered only 70% of outcomes</p>
-          <div class="tags"><span>Python</span><span>Actuarial</span><span>CAS Schedule P</span></div>
-          <a class="more" href="https://github.com/mitrasouvik1111-spec/claims-reserving-backtest" target="_blank" rel="noopener">View code →</a>
-        </div>
-      </article>
-
-      <article class="card" data-tags="forecasting">
-        <a href="https://github.com/mitrasouvik1111-spec/retail-sales-forecasting" target="_blank" rel="noopener" class="thumb"><img src="assets/img/retail-forecasting.jpg" alt="Power BI overview page of the UK retail forecast" loading="lazy"></a>
-        <div class="card-body">
-          <h3>UK Retail Sector Forecasting to 2027</h3>
-          <p>ONS retail sales for 8 sectors: DuckDB star schema, an ETS/SARIMA/Theta ensemble with 13-origin rolling
-            back-tests, and a 4-page Power BI report with 27 DAX measures.</p>
-          <p class="result">18% less error than seasonal-naive · shoppers spent 20% more since 2019 and bought 2.6% less</p>
-          <div class="tags"><span>Python</span><span>SQL</span><span>Power BI</span></div>
-          <a class="more" href="https://github.com/mitrasouvik1111-spec/retail-sales-forecasting" target="_blank" rel="noopener">View code →</a>
-        </div>
-      </article>
-
-      <article class="card" data-tags="analytics">
-        <a href="https://github.com/mitrasouvik1111-spec/customer-churn-retention" target="_blank" rel="noopener" class="thumb"><img src="assets/img/churn.png" alt="Retention campaign profit curve" loading="lazy"></a>
-        <div class="card-body">
-          <h3>Customer Churn → Retention Campaign</h3>
-          <p>Churn model on 7,043 telecom customers, turned into a retention offer with an explicit profit
-            calculation and a save-rate sensitivity test.</p>
-          <p class="result">AUC 0.85 · contact the right 40%, reach 80% of churners, earn 3× more than contacting everyone</p>
-          <div class="tags"><span>scikit-learn</span><span>LightGBM</span><span>Customer analytics</span></div>
-          <a class="more" href="https://github.com/mitrasouvik1111-spec/customer-churn-retention" target="_blank" rel="noopener">View code →</a>
-        </div>
-      </article>
-
-      <article class="card" data-tags="analytics">
-        <a href="https://github.com/mitrasouvik1111-spec/ab-test-analysis" target="_blank" rel="noopener" class="thumb"><img src="assets/img/ab-test.png" alt="Bootstrap distributions of retention differences" loading="lazy"></a>
-        <div class="card-body">
-          <h3>A/B Test Analysis, Done Properly</h3>
-          <p>90k-player experiment: sample-ratio check, confidence intervals, bootstrap, Bayesian probability,
-            power and a simulation of why peeking at results misleads.</p>
-          <p class="result">Day-7 retention −0.82 pp (p = 0.002) · peeking inflates false positives from 5% to 26%</p>
-          <div class="tags"><span>Statistics</span><span>Experimentation</span><span>Python</span></div>
-          <a class="more" href="https://github.com/mitrasouvik1111-spec/ab-test-analysis" target="_blank" rel="noopener">View code →</a>
-        </div>
-      </article>
-
-      <article class="card" data-tags="analytics">
-        <a href="https://mitrasouvik1111-spec.github.io/uk-housing-market-sql/" target="_blank" rel="noopener" class="thumb"><img src="assets/img/uk-housing.png" alt="Stamp duty rush by price band" loading="lazy"></a>
-        <div class="card-body">
-          <h3>UK Housing Market Analytics in SQL</h3>
-          <p>All 2.3M England &amp; Wales home sales for 2023–25 in DuckDB SQL. The April 2025 stamp duty rise worked
-            as a natural experiment.</p>
-          <p class="result">March 2025 completions +112% · rush scaled with tax change (+170% over £425k, +9% under £125k)</p>
-          <div class="tags"><span>SQL</span><span>DuckDB</span><span>Plotly</span></div>
-          <a class="more" href="https://mitrasouvik1111-spec.github.io/uk-housing-market-sql/" target="_blank" rel="noopener">Open dashboard →</a>
-        </div>
-      </article>
+      </div>
+      <a class="panel-link" href="https://github.com/mitrasouvik1111-spec/insurance-pricing-glm" target="_blank" rel="noopener">See the full project →</a>
     </div>
 
-    <h3 class="sub">More work</h3>
-    <ul class="list">
-      <li data-tags="forecasting"><a href="https://github.com/mitrasouvik1111-spec/fx-gedmd-koopman" target="_blank" rel="noopener"><b>FX forecasting with Koopman operators</b></a><span>MSc dissertation (86/100): graph-embedded dynamic mode decomposition on 5 major USD pairs, walk-forward tested</span><em>Python · time series</em></li>
-      <li data-tags="pricing"><a href="https://github.com/mitrasouvik1111-spec/aig-actuarial-job-simulation" target="_blank" rel="noopener"><b>AIG actuarial job simulation</b></a><span>Marine liability claims analysis and pure-premium pricing</span><em>Excel · actuarial</em></li>
-      <li data-tags="analytics"><a href="https://github.com/mitrasouvik1111-spec/customer-funnel-analysis" target="_blank" rel="noopener"><b>Customer funnel analysis</b></a><span>5,000 users in BigQuery: the 31% view-to-cart leak behind 16.5% conversion</span><em>SQL · BigQuery</em></li>
-      <li data-tags="forecasting"><a href="https://github.com/mitrasouvik1111-spec/epl-predictor" target="_blank" rel="noopener"><b>Premier League score predictor</b></a><span>Dixon-Coles Poisson model on live fixture data</span><em>Python · statistics</em></li>
-      <li data-tags="analytics"><a href="https://github.com/mitrasouvik1111-spec/uk_asylum_analysis_2025" target="_blank" rel="noopener"><b>UK asylum statistics, 2010–2025</b></a><span>Messy Home Office spreadsheets turned into clean data, with an appeals Sankey</span><em>Python · Plotly</em></li>
-      <li data-tags="analytics"><a href="https://github.com/mitrasouvik1111-spec/metbrains-capstone-bootcamp" target="_blank" rel="noopener"><b>Retail sales &amp; profit capstone</b></a><span>6 categories, 5 countries: cleaning, EDA and regression of profit drivers</span><em>Python · Tableau</em></li>
-    </ul>
+    <div class="panel" id="panel-forecast">
+      <div class="panel-grid wide">
+        <div class="controls">
+          <h3>UK retail to 2027</h3>
+          <p class="note">Official ONS Retail Sales Index. The forecasting model for each sector was picked by a 13-origin rolling back-test.</p>
+          <label>Sector
+            <select id="fSector"></select>
+          </label>
+          <div class="toggle-row">
+            <span>Measure:</span>
+            <div class="seg" id="fMeasure">
+              <button class="on" data-m="volume_index">Volume</button>
+              <button data-m="value_index">Value (£)</button>
+            </div>
+          </div>
+          <div class="kpis vertical">
+            <div class="kpi"><span>2027 growth forecast</span><b id="fGrowth">–</b><em id="fRange"></em></div>
+            <div class="kpi"><span>Model chosen</span><b id="fModel">–</b></div>
+            <div class="kpi"><span>Back-test error (MAPE)</span><b id="fMape">–</b><em id="fNaive"></em></div>
+          </div>
+        </div>
+        <div class="viz">
+          <div class="chart-box tall"><canvas id="fChart"></canvas></div>
+          <p class="caption">ONS index. Shaded bands are 80% and 95% prediction intervals built from real back-test errors.</p>
+        </div>
+      </div>
+      <a class="panel-link" href="https://github.com/mitrasouvik1111-spec/retail-sales-forecasting" target="_blank" rel="noopener">See the full project (Python · SQL · Power BI) →</a>
+    </div>
+
+    <div class="panel" id="panel-churn">
+      <div class="panel-grid">
+        <div class="controls">
+          <h3>Who should get the retention offer?</h3>
+          <p class="note">A churn model on 7,043 telecom customers decides who gets 20% off for 3 months. The big unknown is how many
+            contacted churners the offer actually saves.</p>
+          <label>Save rate <output id="cSaveOut">30%</output>
+            <input type="range" id="cSave" min="0" max="4" step="1" value="2">
+          </label>
+          <div class="kpis vertical">
+            <div class="kpi"><span>Customers worth contacting</span><b id="cShare">–</b></div>
+            <div class="kpi"><span>Annual profit (whole customer base)</span><b id="cProfit">–</b></div>
+          </div>
+          <p class="hint">The more effective the offer, the more people it's worth contacting. That's why the decision rule sits on top of the model.</p>
+        </div>
+        <div class="viz">
+          <div class="chart-box short"><canvas id="cChart"></canvas></div>
+          <p class="caption">Bars: annual profit at each save rate (yours highlighted). Line: share of customers worth contacting.</p>
+          <h4 class="strat-h">Targeting strategies compared (30% save rate)</h4>
+          <div class="strat" id="cStrat"></div>
+        </div>
+      </div>
+      <a class="panel-link" href="https://github.com/mitrasouvik1111-spec/customer-churn-retention" target="_blank" rel="noopener">See the full project →</a>
+    </div>
+
+    <div class="panel" id="panel-ab">
+      <div class="panel-grid">
+        <div class="controls">
+          <h3>Why you can't stop a test early</h3>
+          <p class="note">Run hundreds of A/A tests, where both groups are identical so any "winner" is a false positive. Compare testing once at the
+            end with checking 20 times and stopping at the first p &lt; 0.05.</p>
+          <label>Simulated tests <output id="abNOut">400</output>
+            <input type="range" id="abN" min="100" max="1000" step="100" value="400">
+          </label>
+          <button class="btn btn-primary" id="abRun">▶ Run simulation</button>
+          <div class="calc">
+            <h4>Sample size calculator</h4>
+            <div class="calc-row">
+              <label>Baseline rate <output id="abBaseOut">19%</output><input type="range" id="abBase" min="2" max="60" value="19"></label>
+              <label>Lift to detect <output id="abLiftOut">0.80 pp</output><input type="range" id="abLift" min="10" max="500" step="10" value="80"></label>
+            </div>
+            <p class="calc-out">You need <b id="abNeed">–</b> users per group <span class="mono">(80% power, α = 5%)</span></p>
+          </div>
+        </div>
+        <div class="viz">
+          <div class="kpis two">
+            <div class="kpi"><span>False positives: test once</span><b id="abOnce">–</b></div>
+            <div class="kpi hot"><span>False positives: peek 20×</span><b id="abPeek">–</b></div>
+          </div>
+          <div class="chart-box"><canvas id="abChart"></canvas></div>
+          <p class="caption">Running false-positive rates as simulated tests complete. The dashed line is the 5% you think you're getting.
+            In my analysis of a real 90,189-player game test, the same simulation gave 26%.</p>
+        </div>
+      </div>
+      <a class="panel-link" href="https://github.com/mitrasouvik1111-spec/ab-test-analysis" target="_blank" rel="noopener">See the full project →</a>
+    </div>
+
+    <div class="panel" id="panel-stamp">
+      <div class="panel-grid wide">
+        <div class="controls">
+          <h3>The 2025 stamp duty rush</h3>
+          <p class="note">Stamp duty rose on 1 April 2025. Across all 2.3M England &amp; Wales house sales, the year-on-year change in
+            completions shows buyers racing the deadline, and the more tax at stake, the bigger the rush.</p>
+          <p class="mini mono">Toggle price bands:</p>
+          <div class="chips" id="sBands"></div>
+          <div class="kpis vertical">
+            <div class="kpi"><span>March 2025, all sales</span><b>+112%</b></div>
+            <div class="kpi"><span>March 2025: £425k+ vs under £125k</span><b>+170% vs +9%</b></div>
+          </div>
+        </div>
+        <div class="viz">
+          <div class="chart-box tall"><canvas id="sChart"></canvas></div>
+          <p class="caption">Year-on-year change in completions by price band. Homes under £125k, where the tax didn't change, act as the control group.</p>
+        </div>
+      </div>
+      <a class="panel-link" href="https://mitrasouvik1111-spec.github.io/uk-housing-market-sql/" target="_blank" rel="noopener">Open the full SQL dashboard →</a>
+    </div>
   </div>
 </section>
 
-<section id="experience" class="section alt">
+<section id="projects" class="section alt">
   <div class="wrap">
-    <h2>Experience</h2>
-    <ol class="timeline">
-      <li>
-        <div class="when">2026 – present</div>
-        <div><h3>Imaging Administrator · Nuffield Health</h3>
-        <p>Billing analytics across private medical insurance, self-pay and NHS patients; automated reporting with Power Query.</p></div>
-      </li>
-      <li>
-        <div class="when">2026</div>
-        <div><h3>Data Analyst · MetBrains (remote)</h3>
-        <p>Capstone analytics project: retail sales and profit drivers in Python and Tableau.</p></div>
-      </li>
-      <li>
-        <div class="when">2023 – 2025</div>
-        <div><h3>Data / Performance Analyst · Ashoke Ghosh &amp; Associates</h3>
-        <p>Apartment pricing and brokerage-charge analysis. Python pipelines cut incomplete records from about 1 in 5
-          to under 1 in 20 across 1.8M+ time-series records. Built 9 Power BI dashboards covering 18 projects.</p></div>
-      </li>
-      <li>
-        <div class="when">2022 – 2023</div>
-        <div><h3>MIS / Technical Analyst · Kotak Securities</h3>
-        <p>Analysed how 5,000+ trading clients responded to volume-based commission rates and presented pricing
-          recommendations to Finance and Trading. Automated MI reporting for national leadership.</p></div>
-      </li>
-      <li>
-        <div class="when">2021 – 2022</div>
-        <div><h3>Analyst · Netscribes (client: PitchBook)</h3>
-        <p>M&amp;A, venture capital and private equity data research with over 99.5% accuracy on 10,000+ records.</p></div>
-      </li>
-    </ol>
+    <div class="head reveal">
+      <p class="eyebrow mono">02 · Projects</p>
+      <h2>13 projects, all on real data</h2>
+      <p class="sub">Click any card for the story behind it.</p>
+    </div>
+    <div class="filterbar reveal">
+      <div class="chips" id="pFilters">
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="pricing">Pricing &amp; insurance</button>
+        <button class="chip" data-f="forecasting">Forecasting</button>
+        <button class="chip" data-f="analytics">Analytics &amp; SQL</button>
+        <button class="chip" data-f="ml">Machine learning</button>
+      </div>
+      <input type="search" id="pSearch" placeholder="Search, e.g. SQL, Power BI, GLM…" aria-label="Search projects">
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="empty" id="pEmpty" hidden>No projects match. Try another word.</p>
+  </div>
+</section>
 
+<section id="experience" class="section">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow mono">03 · Experience</p>
+      <h2>Where I've done it for real</h2>
+      <p class="sub">Click a role for the details.</p>
+    </div>
+    <div class="timeline" id="timeline"></div>
     <div class="edu">
-      <div><h3>MSc Financial Data Science</h3><p>University of Surrey · Distinction · dissertation 86/100</p></div>
-      <div><h3>BSc Economics with Mathematics &amp; Statistics</h3><p>First Class · ranked 1st</p></div>
-      <div><h3>Certifications</h3><p>SQL Advanced (HackerRank) · Tata GenAI Data Analytics · Deloitte Data Analytics (Forage)</p></div>
+      <div class="edu-card reveal"><span class="mono">Postgraduate</span><h3>MSc Financial Data Science</h3><p>University of Surrey · <b>Distinction</b> · dissertation 86/100</p></div>
+      <div class="edu-card reveal"><span class="mono">Undergraduate</span><h3>BSc Economics with Mathematics &amp; Statistics</h3><p><b>First Class</b> · ranked 1st</p></div>
+      <div class="edu-card reveal"><span class="mono">Certifications</span><h3>SQL Advanced · Data Analytics</h3><p>HackerRank · Tata GenAI (Forage) · Deloitte (Forage)</p></div>
     </div>
   </div>
 </section>
 
-<section id="skills" class="section">
+<section id="skills" class="section alt">
   <div class="wrap">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div><h3>Analysis &amp; modelling</h3><p>SQL (advanced) · Python (pandas, NumPy, scikit-learn, statsmodels, LightGBM) · GLMs · regression · hypothesis testing · A/B testing · time-series forecasting</p></div>
-      <div><h3>Pricing &amp; insurance</h3><p>Price elasticity · margin &amp; revenue analysis · scenario modelling · rating relativities · lift / Gini · loss reserving (chain ladder, BF, Mack)</p></div>
-      <div><h3>BI &amp; tools</h3><p>Power BI (DAX, TMDL) · Tableau · Looker Studio · Excel (Power Query, VBA) · BigQuery · DuckDB · Git</p></div>
+    <div class="head reveal">
+      <p class="eyebrow mono">04 · Skills</p>
+      <h2>Toolkit</h2>
+      <p class="sub">Click a skill to jump to the projects where I used it.</p>
     </div>
+    <div class="skills" id="skillsBox"></div>
   </div>
 </section>
 
 <section id="contact" class="section contact">
-  <div class="wrap">
-    <h2>Let's talk</h2>
-    <p class="lead">I'm looking for pricing, data analyst and junior data scientist roles in the UK. The quickest way
-      to reach me is a message on LinkedIn.</p>
-    <div class="cta">
-      <a class="btn" href="https://www.linkedin.com/in/mitrasouvik1111" target="_blank" rel="noopener">Message me on LinkedIn</a>
-      <a class="btn btn-ghost" href="https://github.com/mitrasouvik1111-spec" target="_blank" rel="noopener">Browse my GitHub</a>
+  <div class="wrap reveal">
+    <p class="eyebrow mono">05 · Contact</p>
+    <h2>Looking for a pricing or data analyst?</h2>
+    <p class="sub">I'm open to Pricing Analyst, Data Analyst and Junior Data Scientist roles in the UK. The fastest way to reach me is LinkedIn.</p>
+    <div class="cta center">
+      <a class="btn btn-primary btn-big" href="https://www.linkedin.com/in/mitrasouvik1111" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn btn-ghost btn-big" href="https://github.com/mitrasouvik1111-spec" target="_blank" rel="noopener">Browse my GitHub</a>
     </div>
   </div>
 </section>
-
 </main>
 
-<footer class="footer">
-  <div class="wrap">© 2026 Souvik Mitra · London · Built with plain HTML &amp; CSS, hosted on GitHub Pages</div>
-</footer>
+<footer class="footer"><div class="wrap mono">© 2026 Souvik Mitra · London · Hand-built with HTML, CSS, JavaScript &amp; Chart.js · Hosted on GitHub Pages</div></footer>
 
-<script>
-  const chips = document.querySelectorAll('.chip');
-  const items = document.querySelectorAll('.card, .list li');
-  chips.forEach(c => c.addEventListener('click', () => {
-    chips.forEach(x => x.classList.remove('active'));
-    c.classList.add('active');
-    const f = c.dataset.filter;
-    items.forEach(el => { el.hidden = !(f === 'all' || el.dataset.tags.split(' ').includes(f)); });
-  }));
-</script>
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <div class="modal-img" id="mImg"></div>
+    <div class="modal-body">
+      <p class="eyebrow mono" id="mTag"></p>
+      <h3 id="mTitle"></h3>
+      <p id="mSummary"></p>
+      <div class="mstats" id="mStats"></div>
+      <h4>What I did</h4>
+      <ul id="mBullets"></ul>
+      <div class="tags" id="mStack"></div>
+      <div class="cta" id="mLinks"></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
 </body>
 </html>
